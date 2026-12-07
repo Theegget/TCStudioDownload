@@ -45,6 +45,11 @@ main{max-width:900px;margin:auto;padding:0 24px}.hero{padding:54px 0 38px}h1,h2,
     button.textContent=label;
   };
   const markAvailable=(button,asset,label)=>{
+    const targetOS=button===windowsButton?'Windows':'Linux';
+    if(os!==targetOS){
+      markUnavailable(button,label+' · Unsupported on '+os);
+      return;
+    }
     button.href=asset.browser_download_url;
     button.removeAttribute('aria-disabled');
     button.classList.remove('disabled');
