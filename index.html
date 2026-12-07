@@ -25,6 +25,16 @@ main{max-width:900px;margin:auto;padding:0 24px}.hero{padding:54px 0 38px}h1,h2,
 (async()=>{
   const windowsButton=document.getElementById('download');
   const linuxButton=document.getElementById('download-linux');
+  const platform=(navigator.userAgentData?.platform||navigator.platform||'').toLowerCase();
+  const ua=navigator.userAgent.toLowerCase();
+  const os=/android/.test(ua)?'Android':/iphone|ipad|ipod/.test(ua)||(platform.includes('mac')&&navigator.maxTouchPoints>1)?'iOS':/cros/.test(ua)?'ChromeOS':platform.includes('win')?'Windows':platform.includes('mac')?'macOS':platform.includes('linux')?'Linux':'Unknown';
+  const detected=document.createElement('p');
+  detected.className='meta';
+  detected.textContent='Detected operating system: '+os+(['Windows','Linux'].includes(os)?'':' · No native installer for this platform');
+  windowsButton.parentElement.before(detected);
+  if(os==='Linux')windowsButton.parentElement.prepend(linuxButton);
+  const recommended=os==='Linux'?linuxButton:os==='Windows'?windowsButton:null;
+  if(recommended)recommended.dataset.recommended='true';
   const status=document.getElementById('release-status');
   const version=document.getElementById('version');
   const markUnavailable=(button,label)=>{
@@ -38,7 +48,7 @@ main{max-width:900px;margin:auto;padding:0 24px}.hero{padding:54px 0 38px}h1,h2,
     button.href=asset.browser_download_url;
     button.removeAttribute('aria-disabled');
     button.classList.remove('disabled');
-    button.textContent=label;
+    button.textContent=label+(button.dataset.recommended==='true'?' · Recommended':'');
     button.setAttribute('download','');
   };
   try{
