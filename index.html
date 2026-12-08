@@ -16,103 +16,35 @@ main{max-width:900px;margin:auto;padding:0 24px}.hero{padding:54px 0 38px}h1,h2,
 </style>
 </head>
 <body>
-<header class="topbar"><a class="brand" href="/"><span class="brand-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg></span><span><strong>TC Studio</strong><small>Theegget Creations™</small></span></a><nav><a href="#release">Latest release</a><a href="#desktop">Older versions</a><a href="https://theegget.com">Creations</a></nav></header>
+<header class="topbar"><a class="brand" href="/"><span class="brand-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg></span><span><strong>TC Studio</strong><small>Theegget Creations™</small></span></a><nav><a href="#release">How to install</a><a href="https://creations.theegget.com/download">Get TC Desktop</a><a href="https://creations.theegget.com/">Creations</a></nav></header>
 <main>
-<section class="hero"><h1>TC Studio</h1><p>A Windows and Linux application for creating and editing projects.</p><div class="actions"><a id="download" class="btn disabled" aria-disabled="true">Checking for Windows releases…</a><a id="download-linux" class="btn disabled" aria-disabled="true">Checking for Linux releases…</a></div><p id="version" class="meta">Checking the latest published release…</p></section>
-<section class="section" id="release"><h2>Latest release</h2><div class="release"><h3 id="release-name">No published release</h3><p id="release-date" class="meta">Only the latest version is available on this site.</p><pre id="release-notes"></pre><p id="release-status" class="status" role="status">Checking release information…</p></div></section>
-<section class="section"><h2>Supported project types</h2><div class="project-grid"><div class="project-card"><span class="card-icon">PC</span><div><h3>Windows applications</h3><p>Installable Windows desktop application projects.</p></div></div><div class="project-card"><span class="card-icon">LIN</span><div><h3>Linux applications</h3><p>Linux desktop application projects with DEB and AppImage packaging.</p></div></div><div class="project-card"><span class="card-icon">WEB</span><div><h3>Web applications</h3><p>Website and web application projects.</p></div></div><div class="project-card"><span class="card-icon">ES</span><div><h3>EggetSystem applications</h3><p>Projects for EggetSystem.</p></div></div></div></section>
-<section class="section" id="desktop"><h2>Previous versions</h2><div class="release"><h3>Theegget Creations Desktop</h3><p>To download a previous version of TC Studio, use Theegget Creations Desktop.</p><a class="card-link" href="https://theegget.com">Theegget Creations Desktop information →</a></div></section>
+<section class="hero">
+<h1>TC Studio</h1>
+<p>A Windows and Linux application for creating and editing projects.</p>
+<h2>Get TC Studio through TC Desktop</h2>
+<p>TC Studio is distributed through Theegget Creations Desktop. Install TC Desktop, open TC Store, and select TC Studio to install it.</p>
+<div class="actions">
+<a class="btn" href="https://creations.theegget.com/download">Get TC Desktop</a>
+</div>
+<p class="meta">Windows and Linux supported. TC Desktop automatically selects the matching version of TC Studio.</p>
+</section>
+<section class="section" id="release">
+<h2>Installing TC Studio</h2>
+<div class="release">
+<h3>One place for TC apps</h3>
+<p>Open TC Desktop → TC Store → TC Studio → Install.</p>
+<p>Once installed, you can open TC Studio from your Library and manage updates through TC Desktop.</p>
+</div>
+</section>
+<section class="section">
+<h2>Supported project types</h2>
+<div class="project-grid">
+<div class="project-card"><span class="card-icon">PC</span><div><h3>Windows applications</h3><p>Windows desktop application projects.</p></div></div>
+<div class="project-card"><span class="card-icon">LIN</span><div><h3>Linux applications</h3><p>Linux desktop application projects.</p></div></div>
+<div class="project-card"><span class="card-icon">WEB</span><div><h3>Web applications</h3><p>Websites and web application projects.</p></div></div>
+<div class="project-card"><span class="card-icon">ES</span><div><h3>EggetSystem applications</h3><p>Projects for EggetSystem.</p></div></div>
+</div>
+</section>
 </main><footer><span>Theegget Creations™</span><span>© 2026 Theegget Creations™</span></footer>
-<script>
-(async()=>{
-  const windowsButton=document.getElementById('download');
-  const linuxButton=document.getElementById('download-linux');
-  const platform=(navigator.userAgentData?.platform||navigator.platform||'').toLowerCase();
-  const ua=navigator.userAgent.toLowerCase();
-  const os=/android/.test(ua)?'Android':/iphone|ipad|ipod/.test(ua)||(platform.includes('mac')&&navigator.maxTouchPoints>1)?'iOS':/cros/.test(ua)?'ChromeOS':platform.includes('win')?'Windows':platform.includes('mac')?'macOS':platform.includes('linux')?'Linux':'Unknown';
-  const detected=document.createElement('p');
-  detected.className='meta';
-  detected.textContent='Detected operating system: '+os+(['Windows','Linux'].includes(os)?'':' · No native installer for this platform');
-  windowsButton.parentElement.before(detected);
-  windowsButton.hidden=os!=='Windows';
-  linuxButton.hidden=os!=='Linux';
-  if(!['Windows','Linux'].includes(os)){
-    const notice=document.createElement('p');
-    notice.className='unsupported-notice';
-    notice.textContent="Your OS isn't supported for TC Studio.";
-    notice.setAttribute('role','status');
-    windowsButton.parentElement.append(notice);
-  }
-  if(os==='Linux')windowsButton.parentElement.prepend(linuxButton);
-  const status=document.getElementById('release-status');
-  const version=document.getElementById('version');
-  const windowsIcon='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M2 4l9-1.3v8.8H2zm10-1.5L22 1v10.5H12zM2 12.5h9v8.8L2 20zm10 0h10V23l-10-1.5z"/></svg>';
-  const linuxIcon='<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path fill="#151515" stroke="#888" stroke-width=".7" d="M16 2c-5 0-7 4-7 9 0 3-4 7-5 11-1 4 3 6 12 6s13-2 12-6c-1-4-5-8-5-11 0-5-2-9-7-9z"/><ellipse fill="#fff" cx="16" cy="20" rx="7" ry="9"/><ellipse fill="#fff" cx="13" cy="9" rx="3" ry="4"/><ellipse fill="#fff" cx="19" cy="9" rx="3" ry="4"/><circle cx="14" cy="10" r="1.4"/><circle cx="18" cy="10" r="1.4"/><path fill="#f6bc35" stroke="#9c7015" stroke-width=".6" d="M11 13l5-3 5 3-5 3zM10 24c-3-1-8 2-8 4s8 3 11 1l1-3zm12 0c3-1 8 2 8 4s-8 3-11 1l-1-3z"/></svg>';
-  const setButtonLabel=(button,label)=>{
-    const icon=document.createElement('span');
-    icon.className='os-icon';
-    icon.setAttribute('aria-hidden','true');
-    icon.innerHTML=button===windowsButton?windowsIcon:linuxIcon;
-    const caption=document.createElement('span');
-    caption.textContent=label;
-    button.replaceChildren(icon,caption);
-  };
-  setButtonLabel(windowsButton,windowsButton.textContent);
-  setButtonLabel(linuxButton,linuxButton.textContent);
-  const markUnavailable=(button,label)=>{
-    button.removeAttribute('href');
-    button.removeAttribute('download');
-    button.setAttribute('aria-disabled','true');
-    button.classList.add('disabled');
-    setButtonLabel(button,label);
-  };
-  const markAvailable=(button,asset,label)=>{
-    const targetOS=button===windowsButton?'Windows':'Linux';
-    if(os!==targetOS){
-      markUnavailable(button,label+' · Unsupported on '+os);
-      return;
-    }
-    button.href=asset.browser_download_url;
-    button.removeAttribute('aria-disabled');
-    button.classList.remove('disabled');
-    setButtonLabel(button,label);
-    button.setAttribute('download','');
-  };
-  try{
-    const response=await fetch('https://api.github.com/repos/eoegqe/TCStudioDownload/releases/latest',{headers:{Accept:'application/vnd.github+json'}});
-    if(!response.ok)throw Error(response.status===404?'No published release yet.':'Unable to load releases.');
-    const release=await response.json();
-    const assets=release.assets||[];
-    const windows=assets.filter(a=>/\.exe$/i.test(a.name));
-    const windowsInstaller=windows.find(a=>/setup|installer/i.test(a.name))||windows[0];
-    const linux=assets.filter(a=>/\.deb$/i.test(a.name));
-    const linuxInstaller=linux.find(a=>/amd64|x86_64/i.test(a.name))||linux[0];
-    document.getElementById('release-name').textContent=release.name||release.tag_name;
-    document.getElementById('release-date').textContent='Published '+new Date(release.published_at).toLocaleDateString()+' · Latest version only';
-    document.getElementById('release-notes').textContent=release.body||'';
-    version.textContent='Latest version: '+release.tag_name+' · Windows / Linux';
-    const details=[];
-    if(windowsInstaller){
-      markAvailable(windowsButton,windowsInstaller,'Download for Windows');
-      details.push('Windows setup: '+windowsInstaller.name+' · '+(windowsInstaller.size/1048576).toFixed(1)+' MiB');
-    }else{
-      markUnavailable(windowsButton,'Windows installer unavailable');
-      details.push('No Windows installer attached to the latest release.');
-    }
-    if(linuxInstaller){
-      markAvailable(linuxButton,linuxInstaller,'Download for Linux (.deb)');
-      details.push('Linux DEB: '+linuxInstaller.name+' · '+(linuxInstaller.size/1048576).toFixed(1)+' MiB');
-    }else{
-      markUnavailable(linuxButton,'Linux (.deb) — Coming soon');
-      details.push('Linux DEB not yet uploaded to the latest release.');
-    }
-    status.textContent=details.join(' | ');
-  }catch(err){
-    version.textContent='Release information is unavailable';
-    status.textContent=err.message;
-    markUnavailable(windowsButton,'Windows download unavailable');
-    markUnavailable(linuxButton,'Linux download unavailable');
-  }
-})();
-</script>
+
 </body></html>
