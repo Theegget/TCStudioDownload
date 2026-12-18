@@ -3,61 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#000000">
 <title>TC Studio · Theegget Creations™</title>
 <style>
-:root{color-scheme:dark;--bg:#000;--panel:#080808;--line:#242424;--text:#f5f5f5;--muted:#888}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;min-height:100vh}a{color:inherit;text-decoration:none}
-.topbar{max-width:900px;margin:auto;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #1d1d1d}
-.brand{display:flex;align-items:center;gap:11px}.brand strong,.brand small{display:block}.brand strong{font-size:14px;font-weight:600}.brand small{font-size:12px;color:var(--muted);margin-top:3px}.brand-icon{width:36px;height:36px;display:grid;place-items:center;background:#111;border-radius:7px}.topbar nav{display:flex;gap:18px;flex-wrap:wrap}.topbar nav a{font-size:12px;color:#bbb}
-main{max-width:900px;margin:auto;padding:0 24px}.hero{padding:54px 0 38px}h1,h2,h3{letter-spacing:-.5px;font-weight:600}h1{font-size:32px;margin:0 0 10px}h2{font-size:17px;margin:0 0 16px}h3{font-size:15px;margin:0 0 6px}p{font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 12px}.actions{display:flex;align-items:center;gap:16px;margin:20px 0 10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 15px;border-radius:5px;background:#f5f5f5;color:#080808;font-size:12px;font-weight:700}.btn:hover{background:#ddd}.btn.disabled{background:#222;color:#888;pointer-events:none}.meta{font-size:11px;color:#888}.section{padding:0 0 35px}.release{border-top:1px solid var(--line);padding:18px 0}.release pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 Arial,Helvetica,sans-serif;color:#aaa}.status{font-size:12px;color:#aaa}.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}.project-card{border-top:1px solid var(--line);padding:18px 0;display:flex;gap:13px}.card-icon{width:36px;height:36px;flex:0 0 36px;background:#111;border-radius:7px;display:grid;place-items:center;font-size:12px;color:#ddd}.project-card p{font-size:12px;margin:0}.card-link{font-size:12px;color:#ccc;font-weight:600}.card-link:hover,.topbar nav a:hover{text-decoration:underline}footer{max-width:900px;margin:auto;padding:16px 24px 22px;border-top:1px solid #1d1d1d;display:flex;justify-content:space-between;gap:15px;color:#666;font-size:11px}a:focus-visible{outline:1px solid #aaa;outline-offset:4px}@media(max-width:600px){.topbar{padding:16px 18px;align-items:flex-start;flex-wrap:wrap}.topbar nav{gap:12px}main{padding:0 18px}.hero{padding:40px 0 28px}.project-grid{grid-template-columns:1fr}footer{padding:16px 18px;flex-wrap:wrap}}
-.btn{gap:10px}.os-icon{display:inline-flex;flex:0 0 26px;width:26px;height:26px;align-items:center;justify-content:center}.os-icon svg{width:100%;height:100%}.btn.disabled{color:#aaa}.btn.disabled .os-icon{filter:grayscale(1)}
-.btn[hidden]{display:none!important}.unsupported-notice{color:#ddd;font-size:14px;margin:0}
-    body { background: black; color: white; font-family: Arial, sans-serif; }
-    button, .button, .btn, .home, .social-link, .nav-links a, .topbar nav a {
-      display: inline-block;
-      background: black;
-      color: white;
-      border: 1px solid white;
-      border-radius: 0;
-      padding: 10px;
-      text-decoration: none;
-      cursor: pointer;
-      transition: none;
-    }
-    button:hover, .button:hover, .btn:hover, .home:hover, .social-link:hover, .nav-links a:hover, .topbar nav a:hover { background: gray; color: white; transform: none; }
+body { background: black; color: white; font-family: Arial, sans-serif; margin: 20px; }
+.button { display: inline-block; color: white; border: 1px solid white; padding: 10px; text-decoration: none; }
+.button:hover { background: gray; }
+footer { font-size: 12px; }
 </style>
 </head>
 <body>
-<header class="topbar"><a class="brand" href="/"><span class="brand-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg></span><span><strong>TC Studio</strong><small>Theegget Creations™</small></span></a><nav><a href="#release">How to install</a><a href="https://creations.theegget.net/download">Get TC Desktop</a><a href="https://creations.theegget.net/">Creations</a></nav></header>
 <main>
-<section class="hero">
-<h1>TC Studio</h1>
-<p>A Windows and Linux application for creating and editing projects.</p>
-<h2>Get TC Studio through TC Desktop</h2>
-<p>TC Studio is distributed through Theegget Creations Desktop. Install TC Desktop, open TC Store, and select TC Studio to install it.</p>
-<div class="actions">
-<a class="btn" href="https://creations.theegget.net/download">Get TC Desktop</a>
-</div>
-<p class="meta">Windows and Linux supported. TC Desktop automatically selects the matching version of TC Studio.</p>
-</section>
-<section class="section" id="release">
-<h2>Installing TC Studio</h2>
-<div class="release">
-<h3>One place for TC apps</h3>
-<p>Open TC Desktop → TC Store → TC Studio → Install.</p>
-<p>Once installed, you can open TC Studio from your Library and manage updates through TC Desktop.</p>
-</div>
-</section>
-<section class="section">
-<h2>Supported project types</h2>
-<div class="project-grid">
-<div class="project-card"><span class="card-icon">PC</span><div><h3>Windows applications</h3><p>Windows desktop application projects.</p></div></div>
-<div class="project-card"><span class="card-icon">LIN</span><div><h3>Linux applications</h3><p>Linux desktop application projects.</p></div></div>
-<div class="project-card"><span class="card-icon">WEB</span><div><h3>Web applications</h3><p>Websites and web application projects.</p></div></div>
-<div class="project-card"><span class="card-icon">ES</span><div><h3>EggetSystem applications</h3><p>Projects for EggetSystem.</p></div></div>
-</div>
-</section>
-</main><footer><span>Theegget Creations™</span><span>© 2026 Theegget Creations™</span></footer>
-
-</body></html>
+<h1>TC Studio</h1><hr><a class="button" href="https://creations.theegget.net/">Creations</a><h2>Download</h2><p>TC Studio is available through TC Desktop for Windows and Linux.</p><a class="button" href="https://creations.theegget.net/download">Get TC Desktop</a><h2>Installation</h2><ol><li>Install and open TC Desktop.</li><li>Open TC Store.</li><li>Select TC Studio and click Install.</li><li>Open TC Studio from your Library.</li></ol><p>Updates are managed through TC Desktop.</p><h2>Supported projects</h2><ul><li>Windows applications</li><li>Linux applications</li><li>Web applications</li><li>EggetSystem applications</li></ul>
+</main>
+<hr>
+<footer>© 2026 Theegget Creations™</footer>
+</body>
+</html>
